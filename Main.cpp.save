@@ -1,0 +1,553 @@
+// main.cpp
+// driver program for lab 11 - matrix operations
+
+#include <iostream>
+#include <string>
+#include <fstream>
+#include "Matrix.h" // include our custom class
+
+using namespace std; // use the standard namespace
+
+// --- free functions (as required by assignment) ---
+// these functions are not part of the matrix class
+// they take a matrix object by value, which creates a copy
+// this fulfills the requirement not to modify the original
+
+// swaps two rows of a *copy* of a matrix
+Matrix swapRows(Matrix m, int r1 = 0, int r2 = 1) {
+    cout << "swapping rows " << r1 << " and " << r2 << "..." << endl;
+    m.swapRows(r1, r2); // call the class's member function on the copy
+    return m;           // return the modified copy
+}
+
+// swaps two columns of a *copy* of a matrix
+Matrix swapCols(Matrix m, int c1 = 0, int c2 = 1) {
+    cout << "swapping columns " << c1 << " and " << c2 << "..." << endl;
+    m.swapCols(c1, c2); // call the class's member function on the copy
+    return m;           // return the modified copy
+}
+
+// updates an element of a *copy* of a matrix
+Matrix updateElement(Matrix m, int r = 0, int c = 0, int val = 100) {
+    cout << "updating element [" << r << "][" << c << "] to " << val << "..." << endl;
+    m.updateElement(r, c, val); // call the class's member function on the copy
+    return m;                   // return the modified copy
+}
+
+
+// --- main program ---
+int main() {
+    string filename;
+    cout << "enter the name of the input file: ";
+    cin >> filename;
+
+    ifstream inFile(filename.c_str());
+    if (!inFile) {
+        cerr << "error: could not open file '" << filename << "'" << endl;
+        return 1; // exit with an error code
+// matrix.h
+
+// header file for the matrix class
+
+
+#ifndef MATRIX_H
+
+#define MATRIX_H
+
+
+#include <iostream>
+
+#include <vector>
+
+#include <fstream> // for ifstream
+
+#include <string>
+
+#include <iomanip> // for setw
+
+
+using namespace std; // <-- added this line
+
+
+/**
+
+ * @class Matrix
+
+ * @brief a class to represent an N x N square matrix
+
+ *
+
+ * implements basic matrix operations and adheres to oop principles
+
+ * by keeping data private
+
+ */
+
+class Matrix {
+
+private:
+
+    // private data members
+// matrix.h
+
+// header file for the matrix class
+
+
+#ifndef MATRIX_H
+
+#define MATRIX_H
+
+
+#include <iostream>
+
+#include <vector>
+
+#include <fstream> // for ifstream
+
+#include <string>
+
+#include <iomanip> // for setw
+
+
+using namespace std; // <-- added this line
+
+
+/**
+
+ * @class Matrix
+
+ * @brief a class to represent an N x N square matrix
+
+ *
+
+ * implements basic matrix operations and adheres to oop principles
+
+ * by keeping data private
+
+ */
+
+class Matrix {
+
+private:
+
+    // private data members
+
+    // we use vector internally to manage memory,
+
+    // but the class's interface is what matters
+
+    vector<vector<int>> data; // <-- std:: removed
+
+    int size; // N, for an N x N matrix
+
+
+public:
+
+    /**
+
+     * @brief default constructor
+
+     */
+
+    Matrix();
+
+
+    /**
+
+     * @brief constructor that initializes an N x N matrix
+
+     * @param n the size (N) of the matrix
+
+     */
+
+    Matrix(int n);
+
+
+    /**
+
+     * @brief gets the size (N) of the matrix
+
+     * @return the size of the matrix
+
+     */
+
+    int getSize() const;
+
+
+    /**
+
+     * @brief reads matrix data from an open input file stream
+
+     * @param inFile the ifstream object to read from
+
+     */
+
+    void readFromFile(ifstream& inFile); // <-- std:: removed
+
+
+    /**
+
+     * @brief displays the matrix with aligned columns
+
+     */
+
+    void display() const;
+
+
+    // --- operator overloading ---
+
+
+    /**
+
+     * @brief overloads the + operator for matrix addition
+
+     * @param other the matrix to add to this one
+
+     * @return a new Matrix object containing the sum
+
+     */
+
+    Matrix operator+(const Matrix& other) const;
+
+
+    /**
+
+     * @brief overloads the * operator for matrix multiplication
+
+     * @param other the matrix to multiply this one by
+
+     * @return a new Matrix object containing the product
+
+     */
+
+    Matrix operator*(const Matrix& other) const;
+
+
+    // --- member functions for operations ---
+
+
+    /**
+
+     * @brief calculates the sum of the main (top-left to bottom-right) diagonal
+
+     * @return the sum of the main diagonal elements
+
+     */
+
+    int getMainDiagonalSum() const;
+
+
+    /**
+
+     * @brief calculates the sum of the secondary (top-right to bottom-left) diagonal
+
+     * @return the sum of the secondary diagonal elements
+
+     */
+
+    int getSecondaryDiagonalSum() const;
+
+
+    /**
+
+     * @brief swaps two specified rows within the matrix
+
+     * @param r1 the index of the first row
+
+     * @param r2 the index of the second row
+
+     */
+
+    void swapRows(int r1, int r2);
+
+
+    /**
+
+     * @brief swaps two specified columns within the matrix
+
+     * @param c1 the index of the first column
+
+     * @param c2 the index of the second column
+
+     */
+
+    void swapCols(int c1, int c2);
+
+
+    /**
+
+     * @brief updates the value of a single element in the matrix
+
+     * @param r the row index of the element
+
+     * @param c the column index of the element
+
+     * @param val the new value for the element
+
+     */
+
+    void updateElement(int r, int c, int val);
+
+
+private:
+
+    /**
+
+     * @brief a helper function to check if a row/col index is valid
+
+     * @param idx the index to check
+
+     * @return true if 0 <= idx < size, false otherwise
+
+     */
+
+    bool isValidIndex(int idx) const;
+
+};
+
+
+#endif // MATRIX_H
+    // we use vector internally to manage memory,
+
+    // but the class's interface is what matters
+
+    vector<vector<int>> data; // <-- std:: removed
+
+    int size; // N, for an N x N matrix
+
+
+public:
+
+    /**
+
+     * @brief default constructor
+
+     */
+
+    Matrix();
+
+
+    /**
+
+     * @brief constructor that initializes an N x N matrix
+
+     * @param n the size (N) of the matrix
+
+     */
+
+    Matrix(int n);
+
+
+    /**
+
+     * @brief gets the size (N) of the matrix
+
+     * @return the size of the matrix
+
+     */
+
+    int getSize() const;
+
+
+    /**
+
+     * @brief reads matrix data from an open input file stream
+
+     * @param inFile the ifstream object to read from
+
+     */
+
+    void readFromFile(ifstream& inFile); // <-- std:: removed
+
+
+    /**
+
+     * @brief displays the matrix with aligned columns
+
+     */
+
+    void display() const;
+
+
+    // --- operator overloading ---
+
+
+    /**
+
+     * @brief overloads the + operator for matrix addition
+
+     * @param other the matrix to add to this one
+
+     * @return a new Matrix object containing the sum
+
+     */
+
+    Matrix operator+(const Matrix& other) const;
+
+
+    /**
+
+     * @brief overloads the * operator for matrix multiplication
+
+     * @param other the matrix to multiply this one by
+
+     * @return a new Matrix object containing the product
+
+     */
+
+    Matrix operator*(const Matrix& other) const;
+
+
+    // --- member functions for operations ---
+
+
+    /**
+
+     * @brief calculates the sum of the main (top-left to bottom-right) diagonal
+
+     * @return the sum of the main diagonal elements
+
+     */
+
+    int getMainDiagonalSum() const;
+
+
+    /**
+
+     * @brief calculates the sum of the secondary (top-right to bottom-left) diagonal
+
+     * @return the sum of the secondary diagonal elements
+
+     */
+
+    int getSecondaryDiagonalSum() const;
+
+
+    /**
+
+     * @brief swaps two specified rows within the matrix
+
+     * @param r1 the index of the first row
+
+     * @param r2 the index of the second row
+
+     */
+
+    void swapRows(int r1, int r2);
+
+
+    /**
+
+     * @brief swaps two specified columns within the matrix
+
+     * @param c1 the index of the first column
+
+     * @param c2 the index of the second column
+
+     */
+
+    void swapCols(int c1, int c2);
+
+
+    /**
+
+     * @brief updates the value of a single element in the matrix
+
+     * @param r the row index of the element
+
+     * @param c the column index of the element
+
+     * @param val the new value for the element
+
+     */
+
+    void updateElement(int r, int c, int val);
+
+
+private:
+
+    /**
+
+     * @brief a helper function to check if a row/col index is valid
+
+     * @param idx the index to check
+
+     * @return true if 0 <= idx < size, false otherwise
+
+     */
+
+    bool isValidIndex(int idx) const;
+
+};
+
+
+#endif // MATRIX_H    }
+
+    int N;
+    inFile >> N; // read the size N
+
+    // create two matrix objects of size N
+    Matrix A(N);
+    Matrix B(N);
+
+    // --- task 1: read and display ---
+    cout << "\n--- task 1: reading and displaying matrices ---" << endl;
+    A.readFromFile(inFile);
+    B.readFromFile(inFile);
+    inFile.close(); // we are done with the file
+
+    cout << "\nmatrix a:" << endl;
+    A.display();
+
+    cout << "\nmatrix b:" << endl;
+    B.display();
+
+    // --- task 2: matrix addition ---
+    cout << "\n--- task 2: matrix addition (a + b) ---" << endl;
+    Matrix C = A + B;
+    C.display();
+
+    // --- task 3: matrix multiplication ---
+    cout << "\n--- task 3: matrix multiplication (a * b) ---" << endl;
+    Matrix D = A * B;
+    D.display();
+
+    // --- task 4: diagonal sums (of matrix a) ---
+    cout << "\n--- task 4: diagonal sums of matrix a ---" << endl;
+    int mainDiagSum = A.getMainDiagonalSum();
+    int secDiagSum = A.getSecondaryDiagonalSum();
+    cout << "sum of main diagonal: " << mainDiagSum << endl;
+    cout << "sum of secondary diagonal: " << secDiagSum << endl;
+    cout << "total sum of diagonals: " << (mainDiagSum + secDiagSum) << endl;
+
+
+    // --- task 5: swap rows (on matrix a) ---
+    cout << "\n--- task 5: swap rows (on matrix a) ---" << endl;
+    // using default parameters (rows 0 and 1)
+    Matrix A_row_swapped = swapRows(A);
+    A_row_swapped.display();
+
+    cout << "\noriginal matrix a (should be unchanged):" << endl;
+    A.display();
+
+
+    // --- task 6: swap columns (on matrix b) ---
+    cout << "\n--- task 6: swap columns (on matrix b) ---" << endl;
+    // using specified parameters (cols 1 and 3)
+    Matrix B_col_swapped = swapCols(B, 1, 3);
+    B_col_swapped.display();
+
+
+    // --- task 7: update element (on matrix a) ---
+    cout << "\n--- task 7: update element (on matrix a) ---" << endl;
+    // using default parameters (elem [0][0] to 100)
+    Matrix A_updated_default = updateElement(A);
+    A_updated_default.display();
+
+    cout << "\nupdating element [2][2] to 999:" << endl;
+    Matrix A_updated_custom = updateElement(A, 2, 2, 999);
+    A_updated_custom.display();
+
+
+    return 0; // success
+}
